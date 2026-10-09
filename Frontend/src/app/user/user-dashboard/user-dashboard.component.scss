@@ -1,0 +1,65 @@
+:host {
+  display: block;
+  background-color: #e2e2e3; /* Seamless blending between your header and footer sections */
+  min-height: calc(100vh - 120px); /* Adjusts height dynamically around header/footers */
+}
+
+.dashboard-body-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.extra-small {
+  font-size: 0.75rem;
+}
+
+// Layout logic for desktop orientation changes
+@media (min-width: 992px) {
+  .border-lg-0 {
+    border: 0 !important;
+  }
+}
+
+.nav-link {
+  font-weight: 500;
+  color: #495057;
+  padding: 0.5rem 1rem;
+  transition: all 0.15s ease-in-out;
+  
+  &:hover {
+    background-color: #f1f3f5;
+    color: #212529;
+  }
+  
+  &.active {
+    color: #fff !important;
+    background-color: #0d6efd; /* Standard theme colors */
+  }
+}
+
+.dropdown-menu-item {
+  display: block;
+  width: 100%;
+  padding: 0.4rem 1.25rem;
+  color: #212529;
+  text-decoration: none;
+  font-size: 0.9rem;
+  
+  &:hover {
+    background-color: #f8f9fa;
+    color: #000;
+  }
+}
+
+.card-header {
+  gap: 30px;
+    button {
+      gap: 3px;
+      margin-left: auto;
+    }
+
+    mat-icon {
+      order: 2;
+      margin: 2px 0 0 0;
+    }
+}

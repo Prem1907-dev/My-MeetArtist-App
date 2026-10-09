@@ -1,0 +1,75 @@
+.carousel{
+    background-color: black;
+
+    img{
+        height: 80vh;
+    }
+}
+.card-section-heading {
+    padding: 0 10%;
+    padding-top: 150px;
+    padding-bottom: 50px;
+    width: 80%;
+    margin: auto;
+
+    p {
+        font-weight: 500;
+        font-size: 65px;
+        line-height: 65px;
+        text-align: center;
+    }
+
+    .desc {
+        text-align: center;
+    }
+
+}
+.explore-btn{
+    text-align: center;
+    margin-bottom: 50px;
+
+    button {
+        gap: 3px;
+    }
+
+    mat-icon {
+        order: 2;
+        margin: 2px 0 0 0;
+    }
+}
+.card-list {
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 70px;
+
+    .example-card {
+        max-width: 350px;
+        background-color: #e8e8e8;
+        height: 380px;
+        @media screen and (max-width: 768px) {
+            max-width: 300px;
+        }
+
+        img {
+            height: 200px;
+        }
+
+        mat-card-content {
+            margin: auto;
+        }
+    }
+
+    .mdc-card__actions {
+        margin-top: auto;
+    }
+}
+.card-wrapper:hover {
+    transform: translate(0px, 0px) scale(1.03);
+    transition: .3s;
+    cursor: pointer;
+}
+.container {
+    margin-bottom: 100px;
+}

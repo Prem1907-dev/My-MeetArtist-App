@@ -1,0 +1,60 @@
+<div class="artist-dashboard">
+<mat-grid-list cols="12" [rowHeight]="rowHeight()">
+    <mat-grid-tile
+      class="mat-grid-title1"
+      [colspan]="2"
+      [rowspan]="8">
+      <div class="card-wrapper">
+          <mat-card class="example-card">
+            <mat-card-header>
+              <div class="profile-wrapper">
+                <div class="profile-btn">
+                  <img
+                    [src]="!profileImage() ? '../../../assets/default-profile-image.png' : getProfileImagePath()"
+                    class="avatar"
+                    alt="Profile"/>
+                </div>
+              </div>
+              <div class="text-center">
+                <h2><strong>{{this.artistDetails()?.name}}</strong></h2>
+                <p>{{this.artistDetails()?.artForm}}</p>
+              </div>
+            </mat-card-header>
+            <mat-divider></mat-divider>
+            <mat-card-content>
+              <mat-list role="list">
+                <mat-list-item role="listitem"><button mat-button (click)="goTo(PAGE.edit)"><mat-icon>edit</mat-icon>Edit profile</button></mat-list-item>
+                <mat-list-item role="listitem"><button mat-button (click)="goTo(PAGE.events)"><mat-icon>event</mat-icon>Events board</button></mat-list-item>
+                <mat-list-item role="listitem"><button mat-button (click)="goTo(PAGE.requests)"><mat-icon>person_add</mat-icon>User requests</button></mat-list-item>
+              </mat-list>
+            </mat-card-content>
+            <mat-card-actions>
+              <div class="add-icon">
+                <button mat-flat-button color="accent" (click)="addEventByArtist()">Add event<mat-icon>add</mat-icon></button>
+              </div>
+            </mat-card-actions>
+          </mat-card>
+      </div>
+
+    </mat-grid-tile>
+    <mat-grid-tile
+      class="mat-grid-title2"
+      [colspan]="10"
+      [rowspan]="8">
+      <div class="card-wrapper">
+          <mat-card class="example-card">
+            <mat-card-header></mat-card-header>
+            <mat-card-content>
+              @if (currentPage() === PAGE.events) {
+                <app-events-board [artistDetails]="artistDetails()" (onPageSizeUpdate)="onPageSizeUpdate($event)" [onAddEvent]="isAddEventClicked()"
+                  (addEventClickChange)="isAddEventClicked.set(false)"></app-events-board>
+              }@else if (currentPage() === PAGE.requests){
+                <app-user-requests></app-user-requests>
+              }
+            </mat-card-content>
+            <mat-card-actions></mat-card-actions>
+          </mat-card>
+      </div>
+    </mat-grid-tile>
+</mat-grid-list>
+</div>

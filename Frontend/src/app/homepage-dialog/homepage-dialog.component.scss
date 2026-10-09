@@ -1,0 +1,19 @@
+mat-form-field {
+    width: 100%;
+}
+mat-dialog-actions {
+    justify-content: end;
+}
+.no-result {
+    display: flex;
+    justify-content: center;
+}
+h4 {
+    margin: 0;
+    display: flex;
+
+    .equal-space {
+        width: 33%;
+        text-wrap: wrap;
+    }
+}

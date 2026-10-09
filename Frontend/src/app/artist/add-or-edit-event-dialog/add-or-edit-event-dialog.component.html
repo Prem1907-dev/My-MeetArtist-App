@@ -1,0 +1,44 @@
+<form [formGroup]="editForm">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>{{!eventDetails() ? 'Add' : 'Update'}} Your Event Details</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="input-group file-input">
+        <input
+          type="file"
+          class="form-control"
+          id="inputGroupFile04"
+          (change)="onFileSelected($event)"
+        />
+        <button
+          class="btn btn-outline-secondary"
+          type="button"
+          id="inputGroupFileAddon04">
+          Add Poster Image
+        </button>
+      </div>
+      <mat-form-field appearance="outline">
+        <mat-label>Title</mat-label>
+        <input matInput formControlName="title"/>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Description</mat-label>
+        <input matInput formControlName="description"/>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Choose event date</mat-label>
+        <input matInput [matDatepicker]="picker" [min]="today" formControlName="dataAndTime">
+        <mat-hint>MM/DD/YYYY</mat-hint>
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-flat-button color="primary" (click)="selectedFile() ? validateUploadedImage() : updateDetails(eventDetails()?.image || null)">
+        {{!eventDetails() ? 'Add' : 'Update'}}
+      </button>
+      <button mat-button (click)="dialogRef.close()">Close</button>
+    </mat-card-actions>
+  </mat-card>
+</form>

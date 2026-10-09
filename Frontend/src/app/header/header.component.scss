@@ -1,0 +1,61 @@
+.example-spacer {
+  flex: 1 1 auto;
+}
+.search-button {
+  background-color: #d8d5d5;
+}
+.hide-on-mobile {
+  @media screen and (max-width: "600px") {
+    display: none;
+  }
+}
+.main-logo {
+  width: 130px;
+  height: 85px;
+  cursor: pointer;
+}
+.mobile-search-bar {
+  display: none;
+  @media screen and (max-width: "600px") {
+    display: flex;
+    justify-content: center;
+  }
+}
+.profile-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  padding: 20px;
+}
+
+.profile-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  border-radius: 30px;
+  padding: 6px 10px;
+
+  min-width: auto;
+
+  &:hover {
+    background: #f5f5f5;
+  }
+
+  mat-icon {
+    vertical-align: middle;
+  }
+}
+
+.username {
+  font-size: 16px;
+  font-weight: 500;
+  color: #555;
+  margin-right: 10px;
+}
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+}

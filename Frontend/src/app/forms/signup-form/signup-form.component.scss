@@ -1,0 +1,43 @@
+.form-container {
+  background-image: url('../../../assets/app-bg-image.png');
+  background-size: contain;
+  padding: 50px 200px;
+  @media screen and (max-width: "800px") {
+    padding: 50px 100px;
+  }
+  @media screen and (max-width: "600px") {
+    padding: 50px 10px;
+  }
+
+  form {
+    margin-top: 50px;
+  }
+
+  .form-field-container {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 10px;
+    @media screen and (max-width: "800px") {
+      gap: 10px;
+    }
+
+    mat-form-field,
+    .form-action {
+      width: 45%;
+      @media screen and (max-width: "800px") {
+        width: 100%;
+      }
+
+      .login-link {
+        text-align: end;
+      }
+    }
+
+    .adress-form-field {
+      width: 95%;
+      @media screen and (max-width: "800px") {
+        width: 100%;
+      }
+    }
+  }
+}

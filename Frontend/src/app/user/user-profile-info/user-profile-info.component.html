@@ -1,0 +1,21 @@
+<div>
+    <h3 class="profile-title"><strong>Profile Information</strong><span><button mat-icon-button (click)="openEditProfileDialog()"><mat-icon>edit</mat-icon></button></span></h3>
+    <mat-list>
+      <mat-list-item>
+        <span matListItemTitle>Name: </span>
+        <span matListItemLine>{{userDetails()?.name}}</span>
+      </mat-list-item>
+      <mat-list-item>
+        <span matListItemTitle>Profession: </span>
+        <span matListItemLine>{{userDetails()?.profession}}</span>
+      </mat-list-item>
+      <mat-list-item>
+        <span matListItemTitle>Contact number: </span>
+        <span matListItemLine>{{userDetails()?.contact_no}}</span>
+      </mat-list-item>
+      <mat-list-item>
+        <span matListItemTitle>Address: </span>
+        <span matListItemLine>{{userDetails()?.address}}</span>
+      </mat-list-item>
+    </mat-list>
+</div>

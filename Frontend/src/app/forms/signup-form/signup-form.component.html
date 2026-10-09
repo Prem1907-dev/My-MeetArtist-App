@@ -1,0 +1,152 @@
+<div class="form-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title
+        >Sign up as:
+        <mat-form-field appearance="outline">
+          <mat-select
+            [(value)]="selectedEntity"
+            (selectionChange)="onEntityChange($event)">
+            <mat-option [value]="checkboxEntityList[0].value">Artist</mat-option >
+            <mat-option [value]="checkboxEntityList[1].value">User</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="entityForm">
+        <div class="form-field-container">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Full Name</mat-label>
+            <input matInput formControlName="name"/>
+            @if (f['name'].touched && f['name'].invalid) {
+              <mat-error>
+              @if (f['name'].hasError('required')) {Name is required.}
+              @if (f['name'].hasError('maxlength')) {Name cannot exceed 50 characters.}
+              </mat-error>
+            }
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>{{
+              selectedEntity === this.checkboxEntityList[0].value
+                ? "ArtForm"
+                : "Profession"
+            }}</mat-label>
+            <input matInput formControlName="artOrProf"/>
+            @if (f['artOrProf'].touched && f['artOrProf'].invalid) {
+              <mat-error>
+                @if (f['artOrProf'].hasError('required')) {{{isArtist() ? 'ArtForm ' : 'Profession '}}is required}
+                @if (f['artOrProf'].hasError('maxlength')) {{{isArtist() ? 'ArtForm ' : 'Profession '}}cannot exceed 15 characters.}
+              </mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <div class="form-field-container">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email"/>
+            @if (f['email'].touched && f['email'].invalid) {
+              <mat-error>
+                @if (f['email'].hasError('required')) {Email is required.}
+                @if (f['email'].hasError('email')) {Must be a valid email ID.}
+              </mat-error>
+            }
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Contact No.</mat-label>
+            <input type="string" matInput formControlName="contact_no"/>
+            @if (f['contact_no'].touched && f['contact_no'].invalid) {
+              <mat-error>
+                @if (f['contact_no'].hasError('required')) {Contact number is required.}
+                @if (f['contact_no'].hasError('maxlength') || f['contact_no'].hasError('minlength')) {Please enter valid contact number. (upto 10 digits)}
+              </mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        @if (selectedEntity === this.checkboxEntityList[0].value) {
+          <div class="form-field-container">
+            <label>Gender: </label>
+            <mat-radio-group formControlName="gender">
+              <mat-radio-button value="1">Male</mat-radio-button>
+              <mat-radio-button value="2">Female</mat-radio-button>
+            </mat-radio-group>
+          </div>
+        } @else {
+          <div class="form-field-container">
+            <mat-form-field
+              appearance="outline"
+              class="full-width adress-form-field"
+            >
+              <mat-label>Address</mat-label>
+              <input matInput formControlName="address"/>
+              @if (f['address'].touched && f['address'].invalid) {
+                <mat-error>
+                  @if (f['address'].hasError('required')) {Address is required.}
+                  @if (f['address'].hasError('maxlength')) {Address cannot exceed 100 characters.}
+                </mat-error>
+              }
+            </mat-form-field>
+          </div>
+        }
+
+        <div class="form-field-container">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Password</mat-label>
+            <input [type]="hide1 ? 'password' : 'text'" matInput formControlName="password"/>
+            <button
+              mat-icon-button
+              matSuffix
+              (click)="hide1 = !hide1"
+              [attr.aria-label]="'Hide password'">
+              <mat-icon>{{ hide1 ? "visibility_off" : "visibility" }}</mat-icon>
+            </button>
+            @if (f['password'].touched && f['password'].invalid) {
+              <mat-error>
+                @if (f['password'].hasError('required')) {Password is required.}
+                @if (f['password'].hasError('minlength') || f['password'].hasError('maxlength')) {Password must be atleast 8 characters and maximum of 15 characters.}
+              </mat-error>
+            }
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Confirm Password</mat-label>
+            <input [type]="hide2 ? 'password' : 'text'" matInput formControlName="cPassword"/>
+            <button
+              mat-icon-button
+              matSuffix
+              (click)="hide2 = !hide2"
+              [attr.aria-label]="'Hide password'">
+              <mat-icon>{{ hide2 ? "visibility_off" : "visibility" }}</mat-icon>
+            </button>
+            @if (f['cPassword'].hasError('required')) {
+              <mat-error>You must enter a value.</mat-error>
+            }
+            @if (f['cPassword'].hasError('passwordMismatch')) {
+              <mat-error>Passwords do not match.</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <div class="form-field-container">
+          <div class="form-action">
+            <button
+              mat-raised-button
+              color="primary"
+              type="button"
+              (click)="onSubmit()"
+              [disabled]="this.entityForm.invalid || (isArtist() && entityForm.get('gender')?.value === '')">
+              Submit
+            </button>
+          </div>
+          <div class="form-action">
+              <p class="login-link">
+                Already have an account?
+                <a [routerLink]="['/login']" [state]="{ entity: selectedEntity }">Login here</a>
+              </p>
+          </div>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

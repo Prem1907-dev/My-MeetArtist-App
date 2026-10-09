@@ -1,0 +1,108 @@
+<div class="dashboard-body-container py-4 px-md-4">
+  <!-- Mobile/Tablet Toggle Button: Sticky to layout top when active -->
+  <div class="d-block d-lg-none mb-3">
+    <button class="btn btn-outline-dark d-flex align-items-center gap-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarMenuResponsive" aria-controls="sidebarMenuResponsive">
+      <i class="bi bi-list fs-4"></i>
+      <span>Dashboard Menu</span>
+    </button>
+  </div>
+
+  <!-- Responsive Left Panel Container (Off-canvas Drawer for Mobile/Tab) -->
+  <div class="offcanvas-lg offcanvas-start bg-light" tabindex="-1" id="sidebarMenuResponsive" aria-labelledby="sidebarMenuResponsiveLabel">
+    <!-- Mobile-only Offcanvas Header Controls -->
+    <div class="offcanvas-header border-bottom d-lg-none">
+      <h5 class="offcanvas-title fw-bold" id="sidebarMenuResponsiveLabel">Navigation Options</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebarMenuResponsive" aria-label="Close"></button>
+    </div>
+
+    <!-- The Nav Panel Layout (Changes dynamically from top row to left column via responsive utilities) -->
+    <div class="offcanvas-body p-3 p-lg-0 mb-4">
+      <div class="card w-100 border-0 shadow-sm bg-white">
+        <div class="card-body d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center justify-content-between gap-3 py-3 px-4">
+          
+          <!-- Profile Block Segment -->
+          <div class="profile-block-wrapper dropdown border-bottom border-lg-0 pb-3 pb-lg-0">
+            <div class="d-flex align-items-center">
+              <img [src]="!profileImage() ? '../../../assets/default-profile-image.png' : getProfileImagePath()" alt="Sarah Chen" width="100" height="100" class="rounded-circle me-2 border">
+              <div>
+                <h2><strong class="d-block lh-sm small">{{userDetails()?.name}}</strong></h2>
+                <span class="text-muted extra-small">{{userDetails()?.profession}}</span>
+              </div>
+            </div>
+            <ul class="dropdown-menu shadow mt-2">
+              <li><a class="dropdown-menu-item py-2" href="#">Profile Settings</a></li>
+              <li><a class="dropdown-menu-item py-2" href="#">Security</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-menu-item py-2 text-danger" href="#">Sign out</a></li>
+            </ul>
+          </div>
+
+          <!-- Navigation Links Block Segment -->
+          <ul class="nav flex-column flex-lg-row gap-2 gap-lg-3 flex-grow-1 justify-content-lg-end px-0 px-lg-4 mb-0">
+            <li class="nav-item">
+              <a [class.active]="currentPage() === PAGE.events"  class="nav-link active rounded d-flex align-items-center gap-2" style="cursor: pointer;" (click)="goTo(PAGE.events)">
+                <i class="bi bi-house-door"></i> Dashboard
+              </a>
+            </li>
+            <li class="nav-item">
+              <a [class.active]="currentPage() === PAGE.edit"  class="nav-link rounded d-flex align-items-center gap-2" style="cursor: pointer;" (click)="goTo(PAGE.edit)">
+                <i class="bi bi-person"></i> Profile Info
+              </a>
+            </li>
+          </ul>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Dashboard Data Layout -->
+  <main class="content-wrapper">
+    <!-- Quick Metrics Cards Container Row -->
+    <div class="row g-4 mb-4">
+      <div class="col-12 col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body p-4">
+            <h6 class="card-subtitle mb-2 text-muted uppercase fw-semibold fs-5">Artists following</h6>
+            <h2 class="card-title mb-1 fw-bold text-success">{{selectedArtistIds().length}}</h2>
+            <p class="card-text text-muted small mb-0">The count of artists you are following.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body p-4">
+            <h6 class="card-subtitle mb-2 text-muted uppercase fw-semibold fs-5">Total Events</h6>
+            <h2 class="card-title mb-1 fw-bold">{{selectedEvents().length}}</h2>
+            <p class="card-text text-muted small mb-0">The count of events posted by artists you are following.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body p-4">
+            <h6 class="card-subtitle mb-2 text-muted uppercase fw-semibold fs-5">Events Requested</h6>
+            <h2 class="card-title mb-1 fw-bold">12</h2>
+            <p class="card-text text-muted small mb-0">The count of events which you have requested to participate in.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content Workspace -->
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-white border-bottom py-3 d-flex justify-content-sm-between align-items-center">
+        <h5 class="mb-0 fw-bold text-dark fs-6">Data Overview</h5>
+        <button mat-flat-button color="accent" (click)="openArtistConnectionDialog()">Manage artists <mat-icon>add</mat-icon></button>
+        <mat-icon style="cursor: pointer;" (click)="getSelectedEvents()">refresh</mat-icon>
+      </div>
+      <div class="card-body py-5 text-muted">
+        @if (currentPage() === PAGE.events) {
+          <app-user-events-board [selectedEvents]="selectedEvents()" [userDetails]="userDetails()"></app-user-events-board>
+        } @else {
+          <app-user-profile-info [userDetails]="userDetails()" (onUpdateUserDetails)="getCurrentUserDetails(selectedUserId)"></app-user-profile-info>
+        }
+      </div>
+    </div>
+  </main>
+</div>

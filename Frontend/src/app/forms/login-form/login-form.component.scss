@@ -1,0 +1,48 @@
+.form-container {
+  background-image: url('../../../assets/app-bg-image.png');
+  background-size: contain;
+  padding: 50px 200px;
+  @media screen and (max-width: "800px") {
+    padding: 50px;
+  }
+  @media screen and (max-width: "600px") {
+    padding: 50px 0;
+  }
+
+  .card-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 600px;
+    flex-direction: column;
+    gap: 6px;
+
+    mat-card {
+      width: 50%;
+      height: 63%;
+      @media screen and (max-width: "600px") {
+        width: 90%;
+      }
+
+      mat-form-field {
+        width: 100%;
+        margin-top: 20px;
+      }
+
+      .forgotPass-link {
+        color: #0d6efd;
+        text-decoration: underline;
+        display: flex;
+        justify-content: end;
+
+        a {
+          cursor: pointer;
+        }
+      }
+
+      .form-action {
+        padding: 20px 0;
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+@if (this.events().length === 0) {
+  <div class="px-4 py-5 my-5 text-center">
+    <mat-icon class="d-block mx-auto mb-4">celebration</mat-icon>
+    <h1 class="display-5 fw-bold text-body-emphasis">Welcome to MeetArtist!</h1>
+    <div class="col-lg-6 mx-auto">
+      <p class="lead mb-4">
+        Your artist dashboard is ready. <br>
+        Let's get your artist profile up and running.
+        Start by creating your first event and showcase your work.
+      </p>
+      <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+        <button mat-flat-button color="accent" (click)="addOrEditEvent()">
+          Add event<mat-icon>add</mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+} @else {
+<div>
+  <div class="add-icon">
+    <button mat-flat-button color="accent" (click)="addOrEditEvent()">
+      Add event<mat-icon>add</mat-icon>
+    </button>
+  </div>
+  <div class="cards-container">
+    @for (card of paginatedCards(); track card._id) {
+      <div class="artist-card-wrapper">
+        <mat-card class="artist-card">
+          <img
+            mat-card-image
+            [src]="
+              card?.image
+                ? getProfileImagePath(card.image)
+                : '../../../assets/default-poster-image.png'
+            "
+            [alt]="card.title"
+          />
+
+          <mat-card-content>
+            <h2>{{ card.title }}</h2>
+
+            <p>{{ card.description }}</p>
+            <p>Event date: {{ card.dataAndTime }}</p>
+          </mat-card-content>
+
+          <mat-card-actions class="add-event-btn">
+            <button mat-icon-button (click)="addOrEditEvent(card)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            @if (card?.postedDate) {
+              <button
+                mat-icon-button
+                [matTooltip]="getTooltipText(card)"
+                matTooltipClass="event-tooltip"
+              >
+                <mat-icon>info</mat-icon>
+              </button>
+            }
+            <button mat-icon-button (click)="deleteEvent(card)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      </div>
+    }
+  </div>
+  @if (this.events().length >= 6) {
+    <div>
+      <mat-paginator
+        #paginator
+        class="demo-paginator"
+        (page)="handlePageEvent($event)"
+        [length]="this.events.length"
+        [pageSize]="pageSize()"
+        [showFirstLastButtons]="showFirstLastButtons"
+        [pageSizeOptions]="pageSizeOptions"
+        [hidePageSize]="hidePageSize"
+        [pageIndex]="currentPage()"
+        aria-label="Select page"
+      >
+      </mat-paginator>
+    </div>
+  }
+</div>
+}

@@ -1,0 +1,50 @@
+<h2 mat-dialog-title>Getting started</h2>
+<p mat-dialog-content>*Follow the artists from below list to get their contact details and make request to attend the events of your favourite artists.</p>
+<hr>
+<mat-dialog-content class="mat-typography">
+    <mat-form-field>
+        <mat-label>Filter</mat-label>
+        <input matInput (keyup)="applyFilter($event)" placeholder="Ex. ium" #input formControlName>
+    </mat-form-field>
+    <table mat-table [dataSource]="dataSource">
+
+    <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef> Artist Name </th>
+        <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="artForm">
+        <th mat-header-cell *matHeaderCellDef> ArtForm </th>
+        <td mat-cell *matCellDef="let element"> {{element.artForm}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="select">
+        <th mat-header-cell *matHeaderCellDef>
+        <mat-checkbox (change)="$event ? toggleAllRows() : null"
+            [checked]="selection.hasValue() && isAllSelected()"
+            [indeterminate]="selection.hasValue() && !isAllSelected()"
+            [aria-label]="checkboxLabel()">
+        </mat-checkbox>
+        </th>
+        <td mat-cell *matCellDef="let element"> 
+            <mat-checkbox (click)="$event.stopPropagation()"
+                (change)="$event ? selection.toggle(element) : null"
+                [checked]="selection.isSelected(element)"
+                [aria-label]="checkboxLabel(element)">
+            </mat-checkbox>
+        </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;" (click)="selection.toggle(row)"></tr>
+
+    <!-- Row shown when there is no matching data. -->
+    <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell" colspan="4" align="center">No data matching the filter "{{input.value}}"</td>
+    </tr>
+    </table>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="dialogRef.close()">Skip for now</button>
+  <button mat-flat-button color="accent" (click)="saveArtists()" [disabled]="allArtists().length === 0">Save progress</button>
+</mat-dialog-actions>

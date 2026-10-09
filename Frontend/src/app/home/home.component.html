@@ -1,0 +1,112 @@
+<div id="carouselExampleCaptions" class="carousel slide">
+  <div class="carousel-indicators">
+    <button
+      type="button"
+      data-bs-target="#carouselExampleCaptions"
+      data-bs-slide-to="0"
+      class="active"
+      aria-current="true"
+      aria-label="Slide 1"
+    ></button>
+    <button
+      type="button"
+      data-bs-target="#carouselExampleCaptions"
+      data-bs-slide-to="1"
+      aria-label="Slide 2"
+    ></button>
+    <button
+      type="button"
+      data-bs-target="#carouselExampleCaptions"
+      data-bs-slide-to="2"
+      aria-label="Slide 3"
+    ></button>
+  </div>
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img
+        src="../../assets/carousel-img-1.jpg"
+        class="d-block w-100"
+        alt="..."
+      />
+      <div class="carousel-caption d-none d-md-block">
+        <h1>Bharatanatyam, Tamil Nadu, India</h1>
+        <p>Experience the timeless grace and narrative storytelling of Classical Indian Dance.</p>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img
+        src="../../assets/carousel-img-2.jpg"
+        class="d-block w-100"
+        alt="..."
+      />
+      <div class="carousel-caption d-none d-md-block">
+        <h1>Commercial Vocal Performance & Live Music Concerts</h1>
+        <p>Connecting you with emerging voices, dynamic vocalists, and high-energy live concert performances.</p>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img
+        src="../../assets/carousel-img-3.jpg"
+        class="d-block w-100"
+        alt="..."
+      />
+      <div class="carousel-caption d-none d-md-block">
+        <h1>Indian Classical Music</h1>
+        <p>Explore artists who breathe life into traditional ragas through soulful vocals and melodious harmonium accompaniment.</p>
+      </div>
+    </div>
+  </div>
+  <button
+    class="carousel-control-prev"
+    type="button"
+    data-bs-target="#carouselExampleCaptions"
+    data-bs-slide="prev"
+  >
+    <span class="carousel-control-prev-icon"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button
+    class="carousel-control-next"
+    type="button"
+    data-bs-target="#carouselExampleCaptions"
+    data-bs-slide="next"
+  >
+    <span class="carousel-control-next-icon"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+<div class="card-section-heading">
+    <p>Empowering Artists, Inspiring Audiences</p>
+    <div class="desc">Register as an artist to publish live events and build your fanbase—or sign up as a member to explore top talent, discover upcoming shows, and request access to exclusive gatherings.</div>
+</div>
+<div class="explore-btn">
+  <button mat-flat-button color="primary" (click)="router.navigate(['/login'])">Explore more<mat-icon>arrow_forward</mat-icon></button>
+</div>
+<div class="container">
+  <div class="card-list">
+    @for (event of latestEventsList(); track $index) {
+      <div class="card-wrapper">
+        <mat-card class="example-card">
+          <mat-card-header>
+            <mat-card-title>{{event?.title}}</mat-card-title>
+            <mat-card-subtitle style="margin-bottom: 16px;">Posted by: {{event?.artist_name}}</mat-card-subtitle>
+          </mat-card-header>
+          <img
+              mat-card-image
+              [src]="event?.image
+                ? getProfileImagePath(event.image)
+                : '../../../assets/default-poster-image.png'"
+              alt="poster img"
+          />
+          <mat-card-content>
+            <p>
+            {{event?.description}}
+            </p>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    } @empty {
+      <p>There are no events currently available to display.</p>
+    }
+  </div>
+</div>

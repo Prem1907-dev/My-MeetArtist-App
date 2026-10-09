@@ -1,0 +1,91 @@
+import { Component, effect, inject, OnInit, signal } from '@angular/core';
+import {MatButtonModule} from '@angular/material/button';
+import {MatToolbarModule} from '@angular/material/toolbar';
+import { HomeComponent } from '../home/home.component';
+import {MatInputModule} from '@angular/material/input';
+import {MatFormFieldModule} from '@angular/material/form-field';
+import {MatDialog} from '@angular/material/dialog'
+import { HomepageDialogComponent } from '../homepage-dialog/homepage-dialog.component';
+import {MatIconModule} from '@angular/material/icon'
+import { Router, RouterModule } from '@angular/router';
+import { Artist } from '../models/artist';
+import { SnackBarService } from '../shared/snack-bar.service';
+import {MatMenuModule} from '@angular/material/menu';
+import { AuthService } from '../services/auth.service';
+import { ProgressBarComponent } from '../progress-bar/progress-bar.component';
+import { SharedService } from '../shared/shared.service';
+import { AppStore } from '../app.store';
+import { UserStore } from '../stores/user.store';
+
+@Component({
+  selector: 'app-header',
+  standalone: true,
+  imports: [HomeComponent, MatToolbarModule, MatButtonModule, MatInputModule, MatFormFieldModule, HomepageDialogComponent, MatIconModule,
+    RouterModule, MatMenuModule, ProgressBarComponent
+  ],
+  providers: [AppStore],
+  templateUrl: './header.component.html',
+  styleUrl: './header.component.scss'
+})
+export class HeaderComponent implements OnInit{
+  readonly userStore = inject(UserStore);
+  readonly appStore = inject(AppStore);
+  artistsList = signal<Artist[]>([]);
+  currentArtist = signal<Artist | null>(null);
+  profileImage = signal('');
+  constructor(public dialog: MatDialog, private router: Router, private snackBar: SnackBarService, 
+              public authService: AuthService, private sharedService: SharedService) {
+    effect(() => {
+      this.getCurrentUserDetails();
+    }, { allowSignalWrites: true })
+  }
+  
+  ngOnInit(): void {
+    this.userStore.getAllArtistsList().then((response:any) => {
+      if(response?.data && !response.error) {
+        this.artistsList.set(response?.data);
+      }else {
+        this.snackBar.error(response?.error?.detail || 'Oops..! something went wrong');
+      }
+    })
+  }
+
+  getCurrentUserDetails() {
+    if(this.authService.isLoggedIn()) {
+      this.currentArtist.set(this.authService.currentEntityDetails());
+    }
+    this.profileImage.set(this.currentArtist()?.profile || '');
+  }
+
+  getProfileImagePath() {
+    return this.sharedService.getUploadedImagePath(this.profileImage());
+  }
+
+  openDialog() {
+    this.dialog.open(HomepageDialogComponent, {
+      minWidth: '350px',
+      width: '650px',
+      disableClose: true,
+      data: this.artistsList(),
+    }).afterClosed().subscribe(result => {
+      console.log('The dialog was closed', result);
+    });
+  }
+
+  goToForm(path: string) {
+    if(path === '/' && this.authService.isLoggedIn()) this.onLogout();
+    this.router.navigate([path])
+  }
+
+  onLogout() {
+    if(this.authService.loginType() === 'artist') {
+      this.appStore.artistStoreReset();
+    }
+    if(this.authService.loginType() === 'user') {
+      this.appStore.userStoreReset();
+      this.appStore.connectionStoreReset();
+      this.appStore.eventStoreReset();
+    }
+    this.authService.logout();
+  }
+}

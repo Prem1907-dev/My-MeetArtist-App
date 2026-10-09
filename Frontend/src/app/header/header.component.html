@@ -1,0 +1,63 @@
+<mat-toolbar>
+  <mat-toolbar-row>
+    <img
+      src="../../assets/meet-artist-logo-removebg.png"
+      alt="logo"
+      class="main-logo"
+      (click)="goToForm('/')"
+    />
+    <span class="example-spacer"></span>
+    @if (!authService.isLoggedIn()) {
+    <div class="search-button hide-on-mobile">
+      <button mat-flat-button (click)="openDialog()">
+        <mat-icon aria-label="Example search icon"
+          >search</mat-icon
+        >Search for Artist or ArtForm
+      </button>
+    </div>
+    }
+    <span class="example-spacer"></span>
+    @if (!authService.isLoggedIn()) {
+      <div aria-label="Example icon-button with heart icon">
+        <button mat-flat-button color="primary" (click)="goToForm('/login')">Login</button>
+      </div>
+      <div aria-label="Example icon-button with share icon">
+        <button mat-button (click)="goToForm('/signup')">Sign up</button>
+      </div>
+    } @else {
+      <div class="profile-wrapper">
+        <button mat-button [matMenuTriggerFor]="profileMenu" class="profile-btn">
+          <span class="username">{{this.currentArtist()?.name}}</span>
+          <img
+            [src]="!profileImage() ? '../../assets/default-profile-image.png' : getProfileImagePath()"
+            class="avatar"
+            alt="Profile"/>
+          <span><mat-icon>arrow_drop_down</mat-icon></span>
+        </button>
+  
+        <mat-menu
+          #profileMenu="matMenu"
+          xPosition="before"
+          yPosition="below"
+          class="profile-menu"
+        >  
+          <button mat-menu-item (click)="onLogout()">
+            <mat-icon>logout</mat-icon>
+            <span>Logout</span>
+          </button>
+        </mat-menu>
+      </div>
+    }
+  </mat-toolbar-row>
+  @if (!authService.isLoggedIn()) {
+  <mat-toolbar-row class="mobile-search-bar">
+    <div class="search-button">
+      <button mat-flat-button (click)="openDialog()">
+        <mat-icon aria-label="Example search icon"
+          >search</mat-icon
+        >Search for Artist or ArtForm
+      </button>
+    </div>
+  </mat-toolbar-row>
+  }
+</mat-toolbar>

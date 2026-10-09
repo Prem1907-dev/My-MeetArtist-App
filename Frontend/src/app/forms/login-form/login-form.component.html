@@ -1,0 +1,61 @@
+<div class="form-container">
+  <div class="card-container">
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>Login: </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <form [formGroup]="loginForm">
+            <div class="form-field-container">
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Email</mat-label>
+                <input matInput formControlName="email" (blur)="updateErrorMessage('email')"/>
+                @if (loginForm.get('email')?.invalid) {
+                  <mat-error>{{errorMsgEmail !== '' ? errorMsgEmail : errorMsg}}</mat-error>
+                }
+              </mat-form-field>
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Password</mat-label>
+                <input matInput [type]="hide ? 'password' : 'text'" formControlName="password" (blur)="updateErrorMessage('password')"/>
+                <button
+                  mat-icon-button
+                  matSuffix
+                  (click)="hide = !hide"
+                  [attr.aria-label]="'Hide password'"
+                  [attr.aria-pressed]="hide">
+                  <mat-icon>{{ hide ? "visibility_off" : "visibility" }}</mat-icon>
+                </button>
+                @if (loginForm.get('password')?.invalid) {
+                  <mat-error>{{errorMsgPassword !== '' ? errorMsgPassword : errorMsg}}</mat-error>
+                }
+              </mat-form-field>
+              <div class="forgotPass-link"><a (click)="forgotPassword()">Forgot password?</a></div>
+            </div>
+    
+            <div class="form-field-container">
+              <label><strong>I am: </strong></label>
+              <mat-radio-group formControlName="entity" (change)="onRadioChange($event)">
+                <mat-radio-button value="1">Artist</mat-radio-button>
+                <mat-radio-button value="2">User</mat-radio-button>
+              </mat-radio-group>
+            </div>
+    
+            <div class="form-field-container">
+              <div class="form-action">
+                <button mat-raised-button color="primary" type="button" 
+                [disabled]="loginForm.invalid || loginForm.get('entity')?.value === 'undefined'"
+                (click)="onSubmit()">
+                  Submit
+                </button>
+              </div>
+              <div class="form-action"></div>
+            </div>
+          </form>
+        </mat-card-content>
+      </mat-card>
+      <p style="z-index: 1; color: white;">
+        Don't have an account?
+      <a style="color: white;" [routerLink]="['/signup']">Create new account</a>
+      </p>
+  </div>  
+</div>

@@ -1,0 +1,60 @@
+<div>
+  <div class="cards-container">
+    @for (card of paginatedCards(); track card._id) {
+      <div class="artist-card-wrapper">
+        <mat-card class="artist-card">
+          <mat-card-header>
+            <mat-card-subtitle>Posted by: {{card.artist_name}}</mat-card-subtitle>
+          </mat-card-header>
+          <img
+            mat-card-image
+            [src]="
+              card?.image
+                ? getProfileImagePath(card.image)
+                : '../../../assets/default-poster-image.png'
+            "
+            [alt]="card.title"
+          />
+
+          <mat-card-content>
+            <h2>{{ card.title }}</h2>
+
+            <p>{{ card.description }}</p>
+            <p>Event date: {{ card.dataAndTime }}</p>
+          </mat-card-content>
+
+          <mat-card-actions class="add-event-btn">
+            <button mat-flat-button color="accent" (click)="getArtistDetails(card)" [disabled]="disableContactBtn()">
+              Get Contact Details
+              <!-- <mat-icon>edit</mat-icon> -->
+            </button>
+            <button mat-icon-button matTooltip="Send event request to artist"
+                matTooltipClass="user-event-tooltip">
+              <mat-icon>arrow_outward</mat-icon>
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      </div>
+    }
+    @if (this.selectedEvents().length === 0){
+      <p>No events currently available to display.</p>
+    }
+  </div>
+  @if (this.selectedEvents().length >= 6) {
+    <div>
+      <mat-paginator
+        #paginator
+        class="demo-paginator"
+        (page)="handlePageEvent($event)"
+        [length]="this.selectedEvents().length"
+        [pageSize]="pageSize()"
+        [showFirstLastButtons]="showFirstLastButtons"
+        [pageSizeOptions]="pageSizeOptions"
+        [hidePageSize]="hidePageSize"
+        [pageIndex]="currentPage()"
+        aria-label="Select page"
+      >
+      </mat-paginator>
+    </div>
+  }
+</div>

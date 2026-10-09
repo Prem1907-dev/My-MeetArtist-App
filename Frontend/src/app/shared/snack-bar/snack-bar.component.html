@@ -1,0 +1,7 @@
+<div [class]="'snackbar-container '+ data.type">
+  <mat-icon>{{ icon }}</mat-icon>
+
+  <span class="message">{{ data.message }}</span>
+
+  <mat-icon (click)="snackBarRef.dismiss()">close</mat-icon>
+</div>

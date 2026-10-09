@@ -1,0 +1,24 @@
+<h2 mat-dialog-title>Search</h2>
+<mat-dialog-content>
+  <mat-form-field appearance="outline">
+    <input matInput (input)="onSearch($event)"/>
+    <mat-hint>{{artistList().length}} Results</mat-hint>
+  </mat-form-field>
+  @if (artistList().length > 0) {
+    <div>
+      <mat-list>
+        @for (artist of artistList(); track artist._id) {
+          <mat-list-item>
+            <h4><strong class="equal-space">{{artist?.name}}</strong><span class="equal-space">{{artist?.artForm}}</span><span class="equal-space">since {{getFormattedDate(artist?.createdOn)}}</span></h4>
+          </mat-list-item>
+          <mat-divider></mat-divider>
+        }
+      </mat-list>
+    </div>
+  } @else {
+    <div class="no-result"><h3>No result found.</h3></div>
+  }
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button mat-button (click)="onNoClick()">Close</button>
+</mat-dialog-actions>
