@@ -59,6 +59,11 @@
         mat-card-content {
             margin: auto;
         }
+
+        ::ng-deep .mat-badge-content {
+            min-width: 40px;
+            border-radius: 15px;
+        }
     }
 
     .mdc-card__actions {

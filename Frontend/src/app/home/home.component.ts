@@ -9,11 +9,12 @@ import { EventStore } from '../stores/event.store';
 import { Events } from '../models/artist';
 import { SharedService } from '../shared/shared.service';
 import { MatIconModule } from '@angular/material/icon';
+import {MatBadgeModule} from '@angular/material/badge';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [HeaderComponent, MatToolbarModule, MatButtonModule, MatCardModule, NgFor, RouterModule, MatIconModule],
+  imports: [HeaderComponent, MatToolbarModule, MatButtonModule, MatCardModule, NgFor, RouterModule, MatIconModule, MatBadgeModule],
   providers: [EventStore],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'

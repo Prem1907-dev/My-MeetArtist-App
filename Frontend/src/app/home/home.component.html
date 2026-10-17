@@ -84,9 +84,9 @@
 </div>
 <div class="container">
   <div class="card-list">
-    @for (event of latestEventsList(); track $index) {
+    @for (event of latestEventsList(); track event._id; let i = $index;) {
       <div class="card-wrapper">
-        <mat-card class="example-card">
+        <mat-card class="example-card" [matBadge]="i < 3 ? 'new' : ''" matBadgeOverlap="true">
           <mat-card-header>
             <mat-card-title>{{event?.title}}</mat-card-title>
             <mat-card-subtitle style="margin-bottom: 16px;">Posted by: {{event?.artist_name}}</mat-card-subtitle>
