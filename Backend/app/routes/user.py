@@ -8,7 +8,7 @@ from app.schemas.user import UserCreate
 from pwdlib import PasswordHash
 
 
-user = APIRouter(prefix="/api")
+user = APIRouter(prefix="/api", tags=["User"])
 
 password_hash = PasswordHash.recommended()
 

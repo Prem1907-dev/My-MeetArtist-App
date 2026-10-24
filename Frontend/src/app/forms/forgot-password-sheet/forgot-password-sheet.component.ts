@@ -69,7 +69,7 @@ export class ForgotPasswordSheetComponent implements OnInit{
         password: this.forgotPasswordForm.get('password')?.value,
         isPasswordChange: true
       }
-      const promise: Promise<any> = this.data?.selectedEntity === 1 ? this.data.store?.updateArtist(entityDetails?.id, req) : this.data.store?.updateUser(entityDetails?.id, req)
+      const promise: Promise<any> = this.data?.selectedEntity === 1 ? this.data.store?.updateArtist(entityDetails?._id, req) : this.data.store?.updateUser(entityDetails?._id, req)
       promise.then(response => {
         if(response?.data && !response?.error) {
           this.snackBar.success("Passowrd reset successfully.");

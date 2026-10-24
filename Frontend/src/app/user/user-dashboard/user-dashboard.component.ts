@@ -35,6 +35,8 @@ export class UserDashboardComponent {
   allArtistsList = signal<Artist[]>([]);
   selectedEvents = signal<Events[]>([]);
   selectedArtistIds = signal<any>([]);
+  requestsCount = signal<number>(0);
+  refreshClicked = signal<boolean>(false);
   constructor(private dialog: MatDialog, private authService: AuthService, private router: Router, 
     private snack: SnackBarService, private sharedService: SharedService) {
     effect(() => {
@@ -108,10 +110,11 @@ export class UserDashboardComponent {
     })
   }
   
-  getSelectedEvents() {
+  getSelectedEvents(refresh = false) {
     this.connectionStore.getSelectedEvents(this.selectedUserId).then(res => {
       if(res?.data && !res.error) {
         this.selectedEvents.set(res.data);
+        this.refreshClicked.set(refresh);
       }
     })
   }
@@ -157,5 +160,9 @@ export class UserDashboardComponent {
 
   goTo(page: any) {
     this.currentPage.update(val => val = page);
+  }
+
+  getUserRequestsCount(count: number) {
+    this.requestsCount.set(count);
   }
 }

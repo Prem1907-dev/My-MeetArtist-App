@@ -11,7 +11,7 @@ from app.models.artist import Artist
 from app.schemas.entity import ENTITY_ARTIST, ENTITY_EVENT, delete_image_file
 from pwdlib import PasswordHash
 
-artist = APIRouter(prefix="/api")
+artist = APIRouter(prefix="/api", tags=["Artist"])
 
 password_hash = PasswordHash.recommended()
 

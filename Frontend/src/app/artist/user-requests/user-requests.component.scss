@@ -1,0 +1,44 @@
+.table-container {
+    .filter-container {
+        display: flex;
+        margin: 32px 0;
+        justify-content: space-between;
+
+        mat-icon {
+            font-size: 20px;
+            vertical-align: bottom;
+        }
+    }
+
+    .user-request-table {
+        max-height: 600px; /* Set your desired maximum height */
+        overflow: auto;
+        display: block;
+        table {
+            .action-btns {
+                display: flex;
+                justify-content: space-between;
+            }
+        }
+        .spinner {
+            height: 600px;
+            position: relative;
+
+            mat-spinner {
+                position: absolute;
+                top: 25%;
+                left: 43%;
+            }
+        }
+        mat-header-row {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background-color: inherit;
+        }
+    }
+
+    mat-table {
+        width: 100%;
+    }
+}

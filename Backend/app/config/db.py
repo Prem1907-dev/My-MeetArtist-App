@@ -1,5 +1,6 @@
 from beanie import init_beanie
 from motor.motor_asyncio import AsyncIOMotorClient
+from app.models.event_pass_requests import EventPassRequest
 from app.models.user_artist_connection import ArtistConnection
 from app.models.artist import Artist
 from app.models.event import Event
@@ -17,5 +18,5 @@ async def init_db():
 
     await init_beanie(
         database=database,
-        document_models=[Artist, Event, User, ArtistConnection]
+        document_models=[Artist, Event, User, ArtistConnection, EventPassRequest]
     )

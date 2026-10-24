@@ -15,7 +15,7 @@ class Event(Document):
     updatedDate: Optional[datetime] = None
 
     artist_id: Optional[PydanticObjectId] = None
-    artist_name: Optional[str] = ""
+    artist_name: Optional[str] = None
 
     class Settings:
         name = "events"

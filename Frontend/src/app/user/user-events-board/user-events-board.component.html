@@ -26,11 +26,10 @@
           <mat-card-actions class="add-event-btn">
             <button mat-flat-button color="accent" (click)="getArtistDetails(card)" [disabled]="disableContactBtn()">
               Get Contact Details
-              <!-- <mat-icon>edit</mat-icon> -->
             </button>
-            <button mat-icon-button matTooltip="Send event request to artist"
-                matTooltipClass="user-event-tooltip">
-              <mat-icon>arrow_outward</mat-icon>
+            <button mat-icon-button [disabled]="getRequestIcon(card)?.icon === 'pending' || getRequestIcon(card)?.icon === 'block' || disableContactBtn() || getRequestIcon(card)?.downloaded" 
+            [matTooltip]="getTooltipText(getRequestIcon(card)?.icon)" matTooltipClass="user-event-tooltip" (click)="getRequestIcon(card)?.icon === 'arrow_outward'? makePassRequestToArtist(card) : downloadYourPass(card)">
+              <mat-icon>{{getRequestIcon(card)?.icon}}</mat-icon>
             </button>
           </mat-card-actions>
         </mat-card>

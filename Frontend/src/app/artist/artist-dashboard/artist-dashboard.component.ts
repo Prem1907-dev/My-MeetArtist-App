@@ -16,6 +16,7 @@ import { SnackBarService } from '../../shared/snack-bar.service';
 import { SharedService } from '../../shared/shared.service';
 import { ArtistStore } from '../../stores/artist.store';
 import { ENTITY_TYPE } from '../../shared/entity_type';
+import { ArtistPassRequests } from '../../models/event-pass';
 
 @Component({
   selector: 'app-artist-dashboard',
@@ -61,7 +62,7 @@ export class ArtistDashboardComponent {
       })
     }
   }
-
+  
   setArtistData(data: any) {
     this.artistDetails.set(data);
     this.profileImage.set(this.artistDetails()?.profile || '');

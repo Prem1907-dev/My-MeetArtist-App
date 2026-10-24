@@ -73,7 +73,6 @@ export class EditProfileDialogComponent implements OnInit{
   validateUploadedImage() {
     !this.selectedFile() ? this.updateDetails() :
     this.artistStore.uploadImage(this.selectedFile(), this.entityType()).then(res => {
-      console.log(res);
       if(res?.detail) {
         this.snack.error(res.detail || 'Internal server error');
         return;

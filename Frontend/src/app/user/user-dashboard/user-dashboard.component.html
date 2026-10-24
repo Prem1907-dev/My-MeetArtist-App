@@ -82,7 +82,7 @@
         <div class="card border-0 shadow-sm h-100">
           <div class="card-body p-4">
             <h6 class="card-subtitle mb-2 text-muted uppercase fw-semibold fs-5">Events Requested</h6>
-            <h2 class="card-title mb-1 fw-bold">12</h2>
+            <h2 class="card-title mb-1 fw-bold">{{requestsCount()}}</h2>
             <p class="card-text text-muted small mb-0">The count of events which you have requested to participate in.</p>
           </div>
         </div>
@@ -92,13 +92,13 @@
     <!-- Content Workspace -->
     <div class="card border-0 shadow-sm">
       <div class="card-header bg-white border-bottom py-3 d-flex justify-content-sm-between align-items-center">
-        <h5 class="mb-0 fw-bold text-dark fs-6">Data Overview</h5>
+        <h5 class="mb-0 fw-bold text-dark fs-6">Events Overview</h5>
         <button mat-flat-button color="accent" (click)="openArtistConnectionDialog()">Manage artists <mat-icon>add</mat-icon></button>
-        <mat-icon style="cursor: pointer;" (click)="getSelectedEvents()">refresh</mat-icon>
+        <mat-icon style="cursor: pointer;" (click)="getSelectedEvents(true)">refresh</mat-icon>
       </div>
       <div class="card-body py-5 text-muted">
         @if (currentPage() === PAGE.events) {
-          <app-user-events-board [selectedEvents]="selectedEvents()" [userDetails]="userDetails()"></app-user-events-board>
+          <app-user-events-board [refreshClicked]="refreshClicked()" [selectedEvents]="selectedEvents()" [userDetails]="userDetails()" (sendUserRequestsCount)="getUserRequestsCount($event)"></app-user-events-board>
         } @else {
           <app-user-profile-info [userDetails]="userDetails()" (onUpdateUserDetails)="getCurrentUserDetails(selectedUserId)"></app-user-profile-info>
         }

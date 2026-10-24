@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+from app.routes.event_pass_requests import eventpass
 from app.routes.email import email
 from app.routes.user import user
 from app.routes.event import event
@@ -36,3 +37,4 @@ app.include_router(event)
 app.include_router(user)
 app.include_router(email)
 app.include_router(auth)
+app.include_router(eventpass)

@@ -67,9 +67,7 @@ export class HeaderComponent implements OnInit{
       width: '650px',
       disableClose: true,
       data: this.artistsList(),
-    }).afterClosed().subscribe(result => {
-      console.log('The dialog was closed', result);
-    });
+    })
   }
 
   goToForm(path: string) {
@@ -78,13 +76,16 @@ export class HeaderComponent implements OnInit{
   }
 
   onLogout() {
-    if(this.authService.loginType() === 'artist') {
+    const loginType = this.authService.loginType();
+    if(loginType === 'artist') {
       this.appStore.artistStoreReset();
+      this.appStore.eventPassStoreReset(loginType);
     }
-    if(this.authService.loginType() === 'user') {
+    if(loginType === 'user') {
       this.appStore.userStoreReset();
       this.appStore.connectionStoreReset();
       this.appStore.eventStoreReset();
+      this.appStore.eventPassStoreReset(loginType);
     }
     this.authService.logout();
   }

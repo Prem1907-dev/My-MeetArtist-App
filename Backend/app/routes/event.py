@@ -8,7 +8,7 @@ from app.models.event import Event
 from app.schemas.event import EventCreate
 from app.schemas.entity import delete_image_file
 
-event = APIRouter(prefix="/api")
+event = APIRouter(prefix="/api", tags=["Events"])
 
 @event.get("/events/all")
 async def get_all_events():
@@ -40,7 +40,8 @@ async def getArtistEvents(current_artist_id):
 
 @event.post("/events/{current_artist_id}")
 async def postArtistEvents(event: EventCreate, current_artist_id):
-    new_event = Event(**event.model_dump(), artist_id = current_artist_id)
+    artist = await Artist.find_one(Artist.id == current_artist_id)
+    new_event = Event(**event.model_dump(), artist_id = artist.id, artist_name=artist.name)
     await new_event.insert()
     return new_event
 
@@ -89,7 +90,7 @@ async def deleteArtistEvent(event_id: PydanticObjectId, current_artist_id: Pydan
 @event.get("/events/feed/{current_user_id}")
 async def get_events_from_selected_artists(
     current_user_id: PydanticObjectId
-):
+):  
     connections = await ArtistConnection.find(
         ArtistConnection.user_id == current_user_id
     ).to_list()
@@ -104,6 +105,14 @@ async def get_events_from_selected_artists(
     ).sort(
         -Event.postedDate
     ).to_list()
+
+    # artists = await Artist.find().to_list()
+    # artist_map = {artist.id: artist.name for artist in artists}
+    # for item in events:
+    #     artist_id = getattr(item, "artist_id", None)
+    #     # .get() prevents crashes if a user_id is missing from the first array
+    #     item.artist_name = artist_map.get(artist_id, "Unknown User")
+    #     print(item)
 
     return events
 
