@@ -155,6 +155,7 @@ async def get_artist_pass_requests(
             "user_profession": getattr(user, "profession", None) if user else None,
             "status": item.status.value,
             "requested_at": item.requested_at.isoformat(),
+            "decided_at": item.decided_at.isoformat()
         })
 
     return results

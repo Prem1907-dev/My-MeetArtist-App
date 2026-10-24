@@ -34,14 +34,17 @@ async def getArtistEvents(current_artist_id):
         )
     events = await Event.find(
         Event.artist_id == artist.id
+    ).sort(
+        -Event.postedDate
     ).to_list()
 
     return events
 
 @event.post("/events/{current_artist_id}")
-async def postArtistEvents(event: EventCreate, current_artist_id):
+async def postArtistEvents(event: EventCreate, current_artist_id: PydanticObjectId):
     artist = await Artist.find_one(Artist.id == current_artist_id)
-    new_event = Event(**event.model_dump(), artist_id = artist.id, artist_name=artist.name)
+    new_event = Event(**event.model_dump(), artist_id = artist.id)
+    new_event.artist_name = artist.name
     await new_event.insert()
     return new_event
 

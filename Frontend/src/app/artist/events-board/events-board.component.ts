@@ -64,7 +64,10 @@ export class EventsBoardComponent{
   }
 
   setEventsData(data: any) {
-    this.events.set(data);
+    const events = [...data].sort((a:any, b:any) => 
+      new Date(b.postedDate).getTime() - new Date(a.postedDate).getTime()
+    ).slice(0, 6);
+    this.events.set(events);
     this.updatePagination();
     this.updatePageSize();
   }

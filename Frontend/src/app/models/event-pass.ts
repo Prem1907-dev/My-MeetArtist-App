@@ -24,5 +24,6 @@ export interface ArtistPassRequests {
     user_name: string,
     user_profession: string,
     status: string,
-    requested_at?: string
+    requested_at?: string,
+    decided_at?: string
 }

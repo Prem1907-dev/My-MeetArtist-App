@@ -10,6 +10,7 @@ import { EventPassRequestStore } from '../../stores/event-pass-requests.store';
 import { Artist } from '../../models/artist';
 import { SnackBarService } from '../../shared/snack-bar.service';
 import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
+import moment from 'moment';
 
 @Component({
   selector: 'app-user-requests',
@@ -95,5 +96,9 @@ export class UserRequestsComponent{
         this.snack.error(res.error?.detail || "Internal server error");
       }
     })
+  }
+
+  getDateFormat(date: any) {
+    return moment(date).format("MMM Do YYYY")
   }
 }
