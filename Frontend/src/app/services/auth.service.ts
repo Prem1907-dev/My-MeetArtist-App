@@ -54,4 +54,9 @@ export class AuthService {
   postLoginDetails(entity: number, reqBody: {email: string, password: string}) {
     return this.http.post(`${this.baseURL}/login/${entity}`, reqBody)
   }
+
+  sendOrVerifyOTP(entity: number, type: 'send' | 'verify', req: any) {
+    const TYPE = type;
+    return this.http.post(`${this.baseURL}/forgot-password/${entity}/${TYPE}-otp`, req)
+  }
 }

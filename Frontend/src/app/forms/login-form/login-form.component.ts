@@ -41,7 +41,6 @@ export class LoginFormComponent implements OnInit{
   errorMsg: string = '';
   errorMsgEmail: string = '';
   errorMsgPassword: string = '';
-  entityList = signal<Artist[] | User[]>([]);
 
   constructor(private router: Router, private fb: FormBuilder, private _bottomSheet: MatBottomSheet, 
     private snackBar: SnackBarService, private authService: AuthService) {
@@ -51,20 +50,11 @@ export class LoginFormComponent implements OnInit{
   }
   
   ngOnInit(): void {
-    this.loadAllData();
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
       entity: [String(this.selectedEntity?.entity || ''), [Validators.required]],
       password: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(15)]]
     });
-  }
-
-  loadAllData() {
-    Promise.allSettled([this.artistStore.loadArtists(), this.userStore.loadUsers()]).then(results => {
-      if(results) {
-        this.updateEntityListData();
-      }
-    })
   }
 
   updateErrorMessage(control: string) {
@@ -84,12 +74,7 @@ export class LoginFormComponent implements OnInit{
   onRadioChange(event: any) {
     if(event) {
       this.selectedEntity = { entity: Number(event?.value) };
-      this.updateEntityListData();
     }
-  }
-
-  updateEntityListData() {
-    this.entityList.set(this.selectedEntity?.entity === 1 ? this.artistStore.artists() : this.userStore.users());
   }
 
   forgotPassword() {
@@ -97,20 +82,11 @@ export class LoginFormComponent implements OnInit{
     if(!email?.invalid && email?.value !== '' && this.loginForm.get('entity')?.value !== '') {
       this._bottomSheet.open(ForgotPasswordSheetComponent, {
         disableClose: true,
-        data: {list: this.entityList(), email: email?.value, selectedEntity: this.selectedEntity?.entity, store: this.selectedEntity?.entity === 1 ? this.artistStore : this.userStore}
-      }).afterDismissed().subscribe(res => {
-        if(res) {
-          this.loadEntityData();
-          this.updateEntityListData();
-        }
+        data: {email: email?.value, selectedEntity: this.selectedEntity?.entity, store: this.selectedEntity?.entity === 1 ? this.artistStore : this.userStore}
       })
     }else {
       this.snackBar.info('You must enter an email and it should be valid and also choose an option for which you have to reset the password.');
     }
-  }
-
-  loadEntityData() {
-    this.selectedEntity?.entity === 1 ? this.artistStore.loadArtists() : this.userStore.loadUsers();
   }
 
   onSubmit() {

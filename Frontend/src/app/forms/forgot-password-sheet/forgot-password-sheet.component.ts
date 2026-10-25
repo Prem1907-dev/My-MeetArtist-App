@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, Inject, OnInit, signal } from '@angular/core';
 import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { MAT_BOTTOM_SHEET_DATA, MatBottomSheetRef } from '@angular/material/bottom-sheet';
 import { MatButtonModule } from '@angular/material/button';
@@ -7,6 +7,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { SnackBarService } from '../../shared/snack-bar.service';
+import { AuthService } from '../../services/auth.service';
+import { HttpErrorResponse } from '@angular/common/http';
 
 export const passwordMatchValidator: ValidatorFn = (control: AbstractControl): ValidationErrors | null => {
   const password = control.get('password');
@@ -41,41 +43,76 @@ export class ForgotPasswordSheetComponent implements OnInit{
   forgotPasswordForm!: FormGroup;
   hide1 = true;
   hide2 = true;
+  otpSendClicked = signal(false);
+  otpSent = signal(false);
   
   constructor(private fb: FormBuilder, public _bottomSheetRef: MatBottomSheetRef<ForgotPasswordSheetComponent>, 
-    @Inject(MAT_BOTTOM_SHEET_DATA) public data: {list: any[], email: string, selectedEntity: number, store: any}, private snackBar: SnackBarService) {}
+    @Inject(MAT_BOTTOM_SHEET_DATA) public data: {email: string, selectedEntity: number, store: any}, private snackBar: SnackBarService,
+    private authService: AuthService) {}
 
   ngOnInit(): void {
     this.forgotPasswordForm = this.fb.group({
       password: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(15)]],
-      cPassword: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(15)]]
+      cPassword: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(15)]],
+      otp: ['', [Validators.maxLength(6), Validators.minLength(6)]]
     }, {
       validators: passwordMatchValidator
+    });
+    this.disableFormFields()
+  }
+
+  disableFormFields() {
+    Object.keys(this.forgotPasswordForm.controls).forEach(key => {
+      const control = this.forgotPasswordForm.get(key); // Get individual control
+      if(control?.disabled) {
+        control.enable()
+      }else{
+        control?.disable()
+      }
     });
   }
 
   get f() {return this.forgotPasswordForm.controls;}
 
-  onSubmit() {
-    const entityList: any[] = this.data?.list;
-    const entityDetails = entityList.find(item => { return this.data.email.toLowerCase() === item?.email.toLowerCase() });
-    if(!entityDetails) {
-      this.snackBar.error(`${this.data?.selectedEntity === 1 ? 'Artist' : 'User'} not found.`)
-      return
-    }
-    if(!this.forgotPasswordForm.invalid && entityDetails) {
-      const req = {
-        ...entityDetails,
-        password: this.forgotPasswordForm.get('password')?.value,
-        isPasswordChange: true
+  onOTPSend(resendClicked = false) {
+    this.otpSendClicked.set(true);
+    this.authService.startLoading();
+    const entity = this.data?.selectedEntity === 2 ? 3 : this.data?.selectedEntity;
+    this.authService.sendOrVerifyOTP(entity, 'send', {email: this.data.email}).subscribe({
+      next: (res: any) => {
+        if(res?.message) {
+          this.snackBar.success(res?.message || "Something went wrong");
+          this.otpSent.set(true);
+          if(!resendClicked) {
+            this.disableFormFields();
+          }
+          this.authService.stopLoading();
+        }
+      }, error: err => {
+        const error = err as HttpErrorResponse
+        this.snackBar.error(error.error?.detail || "Internal server error");
+        this.authService.stopLoading();
       }
-      const promise: Promise<any> = this.data?.selectedEntity === 1 ? this.data.store?.updateArtist(entityDetails?._id, req) : this.data.store?.updateUser(entityDetails?._id, req)
-      promise.then(response => {
-        if(response?.data && !response?.error) {
-          this.snackBar.success("Passowrd reset successfully.");
-          this._bottomSheetRef.dismiss(response?.data);
-        }else {
-          this.snackBar.error(response?.error?.detail || "Internal server error");
+    })
+  }
+
+  onSubmit() {
+    if(!this.forgotPasswordForm.invalid) {
+      const req = {
+        email: this.data.email,
+        password: this.forgotPasswordForm.get('password')?.value,
+        otp: this.forgotPasswordForm.get('otp')?.value
+      }
+      const entity = this.data?.selectedEntity === 2 ? 3 : this.data?.selectedEntity;
+      this.authService.sendOrVerifyOTP(entity, 'verify', req).subscribe({
+        next: (response:any) => {
+          if(response?.message) {
+            this.snackBar.success(response?.message || "Something went wrong");
+            this._bottomSheetRef.dismiss(response?.message);
+          }
+        }, error: err => {
+          const error = err as HttpErrorResponse
+          this.snackBar.error(error?.error?.detail || "Internal server error");
         }
       })
     }

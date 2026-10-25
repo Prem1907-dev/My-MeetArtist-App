@@ -81,13 +81,8 @@ async def updateUserDetails(user_id: PydanticObjectId, req_body: UserCreate):
 
     update_data = req_body.model_dump(
         exclude_unset=True,
-        exclude={"isPasswordChange", "password"}
+        exclude={"password"}
     )
-
-    if req_body.isPasswordChange:
-        update_data["password"] = password_hash.hash(
-            req_body.password
-        )
 
     await user.set(update_data)
 

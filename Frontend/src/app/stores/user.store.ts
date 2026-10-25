@@ -162,8 +162,8 @@ export const UserStore = signalStore(
                 try {
                     const artists = await firstValueFrom(
                         userService.getAllArtistsList()
-                    ) 
-                    patchState(store, { artistsList: artists, loading: false })
+                    )
+                    patchState(store, { artistsList: (authService.isLoggedIn() && authService.loginType() === "user" ? artists : initialUserState.artistsList), loading: false })
                     authService.stopLoading();
                     return {
                         data: artists,

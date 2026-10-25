@@ -43,12 +43,12 @@ export class UserDashboardComponent {
       if(this.authService.isLoggedIn() && this.authService.currentUserId()) {
         untracked(() => {
           this.userStore.userDetails() ? this.setUserDetails(this.userStore.userDetails()) : this.getCurrentUserDetails(this.authService.currentUserId());
-        })  
+        })
       }else {
         this.snack.error('Please login with required credentials.');
         this.router.navigate(['/']);
       }
-    })
+    }, {allowSignalWrites: true})
   }
   getCurrentUserDetails(currentUserId: string | null) {
     if(currentUserId) {
@@ -68,16 +68,11 @@ export class UserDashboardComponent {
     this.userDetails.set(data);
     this.profileImage.set(this.userDetails()?.profile || '');
     this.authService.currentEntityDetails.set(this.userDetails());
-    // if(this.userDetails()?.onboarding_completed) {
-      //   this.checkIfArtistsSelectionPresent();
-      // }else{
-        //   this.allArtistsList().length > 0 ? this.openArtistConnectionDialog() : this.getAllArtistsList();
-        // }
     if(this.userStore.artistsList().length > 0) {
       this.allArtistsList.set(this.userStore.artistsList());
       this.checkIfArtistsSelectionPresent();
     }else{
-      this.getAllArtistsList;
+      this.getAllArtistsList();
     }
   }
 
@@ -123,7 +118,11 @@ export class UserDashboardComponent {
     this.userStore.getAllArtistsList().then(res => {
       if(res?.data?.length > 0) {
         this.allArtistsList.set(res.data || []);
-        this.openArtistConnectionDialog();
+        if(!this.userDetails()?.onboarding_completed) {
+          this.openArtistConnectionDialog();
+        }else{
+          this.checkIfArtistsSelectionPresent();
+        }
       }else{
         this.snack.warning("Sorry! currently there are no artists available");
       }

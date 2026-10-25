@@ -72,7 +72,6 @@ export class SignupFormComponent implements OnInit {
   selectedEntity: number = CHECKBOX_VALUES[0].value;
   hide1 = true;
   hide2 = true;
-  entityList = signal<Artist[] | User[]>([]);
 
   constructor(private fb: FormBuilder, private snackBar: SnackBarService, private router: Router) {}
 
@@ -105,35 +104,18 @@ export class SignupFormComponent implements OnInit {
       const keyToAdd = this.isArtist() ? 'artForm' : 'profession';
       const keyToDelete = this.isArtist() ? 'address' : 'gender';
       let newEntity: Artist | User = this.getUpdatedObject(this.entityForm.value, keyToAdd, keyToDelete);
-      // if(!this.existingEntity()) {
-        let promise = this.isArtist() ? this.artistStore.addArtist(newEntity) : this.userStore.addUser(newEntity);
-        promise.then(response => {
-          if(response?.data && !response?.error){
-            this.isArtist() ? this.artistStore.loadArtists() : this.userStore.loadUsers();
-            this.snackBar.success(`${this.isArtist() ? 'Artist' : 'User'} created successfully`)
-            this.router.navigate(['/login'], {state: { entity: this.selectedEntity }});
-            this.entityForm.reset();
-          }else {
-            this.snackBar.error(response?.error?.detail || 'Internal server error');
-          }
-        });
-      // }else {
-      //   this.snackBar.error(`${this.isArtist() ? 'Artist' : 'User'} already exists`);
-      // }
+      let promise = this.isArtist() ? this.artistStore.addArtist(newEntity) : this.userStore.addUser(newEntity);
+      promise.then(response => {
+        if(response?.data && !response?.error){
+          this.snackBar.success(`${this.isArtist() ? 'Artist' : 'User'} created successfully`)
+          this.router.navigate(['/login'], {state: { entity: this.selectedEntity }});
+          this.entityForm.reset();
+        }else {
+          this.snackBar.error(response?.error?.detail || 'Internal server error');
+        }
+      });
     }
   }
-
-  // existingEntity() {
-  //   const email = this.entityForm.get('email')?.value;
-  //   let exists = false;
-  //   this.entityList().find(item => { 
-  //     if(email.toLowerCase() === item?.email.toLowerCase()) {
-  //       exists = true;
-  //     }
-  //   });
-  //   return exists
-  // }
-  
 
   getUpdatedObject(obj: any, addKey: any, removeKey: any) {
     obj = {
@@ -158,15 +140,11 @@ export class SignupFormComponent implements OnInit {
   applyControlToggle() {
     this.entityForm.reset();
     if(!this.isArtist()) {
-      this.entityList.set([]);
       this.showControl('address')
       this.hideControl('gender')
-      this.entityList.set(this.userStore.users());
     }else {
-      this.entityList.set([]);
       this.hideControl('address')
       this.showControl('gender')
-      this.entityList.set(this.artistStore.artists());
     }
   }
 

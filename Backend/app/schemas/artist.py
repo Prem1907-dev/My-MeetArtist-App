@@ -18,4 +18,3 @@ class ArtistUpdate(BaseModel):
     gender: int
     password: Optional[str] = str | None
     profile: Optional[str] = str | None
-    isPasswordChange: Optional[bool] = False

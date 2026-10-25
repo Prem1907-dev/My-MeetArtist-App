@@ -99,13 +99,8 @@ async def updateArtistDetails(artist_id: PydanticObjectId, req_body: ArtistUpdat
 
     update_data = req_body.model_dump(
         exclude_unset=True,
-        exclude={"isPasswordChange", "password"}
+        exclude={"password"}
     )
-
-    if req_body.isPasswordChange:
-        update_data["password"] = password_hash.hash(
-            req_body.password
-        )
 
     await artist.set(update_data)
 
