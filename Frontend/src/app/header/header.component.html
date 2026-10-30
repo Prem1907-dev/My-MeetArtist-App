@@ -45,6 +45,10 @@
             <mat-icon>logout</mat-icon>
             <span>Logout</span>
           </button>
+          <button mat-menu-item (click)="openDialog(true)">
+            <mat-icon>delete</mat-icon>
+            <span>Delete account</span>
+          </button>
         </mat-menu>
       </div>
     }
@@ -61,3 +65,11 @@
   </mat-toolbar-row>
   }
 </mat-toolbar>
+@if (isLoading()) {
+  <div class="overlay">
+    <div class="overlay-content">
+      <mat-spinner></mat-spinner>
+      <h2>Please wait...we're deleting your account completely...</h2>
+    </div>
+  </div>
+}

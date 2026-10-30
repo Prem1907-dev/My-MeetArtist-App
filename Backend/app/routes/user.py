@@ -1,11 +1,15 @@
 from beanie import PydanticObjectId
 from fastapi import APIRouter, HTTPException
 
+from app.models.event_pass_requests import EventPassRequest
+from app.models.otp import OtpDetails
+from app.models.user_artist_connection import ArtistConnection
 from app.models.artist import Artist
 from app.schemas.entity import delete_image_file
 from app.models.user import User
 from app.schemas.user import UserCreate
 from pwdlib import PasswordHash
+from app.file_cleanup import delete_uploaded_file
 
 
 user = APIRouter(prefix="/api", tags=["User"])
@@ -53,19 +57,49 @@ async def createNewUser(user: UserCreate):
     return user_data
 
 @user.delete("/user/{user_id}")
-async def deleteUser(user_id: PydanticObjectId):
-    user = await User.get(user_id)
+async def delete_user(user_id: str):
+
+    if not PydanticObjectId.is_valid(user_id):
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid user ID"
+        )
+
+    user = await User.get(PydanticObjectId(user_id))
 
     if not user:
         raise HTTPException(
             status_code=404,
-            detail="user not found"
+            detail="User not found"
         )
-    if user.profile:
-        delete_image_file(user.profile)
-        
+
+    # Delete user-artist connections
+    await ArtistConnection.find(
+        ArtistConnection.user_id == user.id
+    ).delete()
+
+    # Delete user's event pass requests
+    await EventPassRequest.find(
+        EventPassRequest.user_id == user.id
+    ).delete()
+
+    # Delete password reset OTP records
+    await OtpDetails.find(
+        OtpDetails.email == user.email
+    ).delete()
+
+    # Keep profile path before deleting user
+    profile_image = user.profile
+
+    # Delete user document
     await user.delete()
-    return { "message": "user deleted successfully"}
+
+    # Delete profile image
+    delete_uploaded_file(profile_image)
+
+    return {
+        "message": "User and associated data deleted successfully"
+    }
 
 @user.put("/user/{user_id}")
 async def updateUserDetails(user_id: PydanticObjectId, req_body: UserCreate):

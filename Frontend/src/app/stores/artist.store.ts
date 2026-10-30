@@ -166,7 +166,24 @@ export const ArtistStore = signalStore(
                     authService.stopLoading();
                     return getErrorMsg(err);
                 }
-            }
+            },
+            deleteArtistAndData: async (id: string): Promise<ResponseState> => {
+                try {
+                    const user = await firstValueFrom(
+                        artistService.deleteArtistAndData(id)
+                    ) 
+                    patchState(store, { artistDetails: initialArtistState.artistDetails})
+                    return {
+                        data: user,
+                        error: null
+                    }
+                } catch(err) {
+                    return {
+                        data: null,
+                        error: getErrorMsg(err)
+                    }
+                }
+            },
         }
     })
 )

@@ -31,6 +31,10 @@ export class ArtistService {
     const entity = this.getEntityType(type);
     return this.http.post<any>(`${this.baseURL}/image/v1/uploads/${entity}`, file);
   }
+  
+  deleteArtistAndData(id: string) {
+    return this.http.delete<any>(`${this.baseURL}/artist/${id}`)
+  }
 
   getEntityType(type: string) {
     if(type === ENTITY_TYPE.artist) {

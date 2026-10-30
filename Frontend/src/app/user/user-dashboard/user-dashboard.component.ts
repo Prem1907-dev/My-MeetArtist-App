@@ -51,7 +51,7 @@ export class UserDashboardComponent {
     }, {allowSignalWrites: true})
   }
   getCurrentUserDetails(currentUserId: string | null) {
-    if(currentUserId) {
+    if(currentUserId && currentUserId != "") {
       this.userStore.getUserById(currentUserId).then(res => {
         if(res?.data && !res?.error) {
           this.selectedUserId = res.data._id;

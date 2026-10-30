@@ -177,7 +177,25 @@ export const UserStore = signalStore(
                         error: getErrorMsg(err)
                     }
                 }
-            }
+            },
+            deleteUserAndData: async (id: string): Promise<ResponseState> => {
+                try {
+                    const user = await firstValueFrom(
+                        userService.deleteUser(id)
+                    ) 
+                    patchState(store, { userDetails: initialUserState.userDetails })
+                    return {
+                        data: user,
+                        error: null
+                    }
+                } catch(err) {
+                    patchState(store, { loading: false });
+                    return {
+                        data: null,
+                        error: getErrorMsg(err)
+                    }
+                }
+            },
         }
     })
 )

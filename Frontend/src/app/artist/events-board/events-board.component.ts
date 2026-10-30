@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input, OnInit, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, OnInit, output, signal, untracked } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
@@ -11,6 +11,7 @@ import { SharedService } from '../../shared/shared.service';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import moment from 'moment';
 import { SnackBarService } from '../../shared/snack-bar.service';
+import { HomepageDialogComponent } from '../../homepage-dialog/homepage-dialog.component';
 
 @Component({
   selector: 'app-events-board',
@@ -42,13 +43,17 @@ export class EventsBoardComponent{
   
   constructor(public dialog: MatDialog, private sharedService: SharedService, private snack: SnackBarService) {
     effect(() => {
-      if(this.artistDetails()) {
-        this.eventStore.events().length === 0 ? this.getArtistEventsList() : this.setEventsData(this.eventStore.events());
-      }
-      if(this.onAddEvent()){
-        this.addOrEditEvent();
-        this.addEventClickChange.emit(false);
-      }
+      const artist = this.artistDetails();
+      const hasAddEvent = this.onAddEvent();
+      untracked(() => {
+        if(artist) {
+          this.eventStore.events().length === 0 ? this.getArtistEventsList() : this.setEventsData(this.eventStore.events());
+        }
+        if(hasAddEvent){
+          this.addOrEditEvent();
+          this.addEventClickChange.emit(false);
+        }
+      })
     }, { allowSignalWrites: true })
   }
 
@@ -129,16 +134,25 @@ export class EventsBoardComponent{
   }
 
   deleteEvent(data: Events) {
-    const isDelete = confirm("Are you sure want to delete the event");
-    if(data?._id && isDelete) {
-      this.eventStore.deleteEvent(data._id, this.artistDetails()?._id || '').then(res => {
-        if(res?.data && !res?.error) {
-          this.snack.success("Event deleted successfully");
-          this.getArtistEventsList(this.artistDetails()?._id);
-        }else {
-          this.snack.error("Error while deleting event");
+    const details = {title: 'Delete event', message: 'Are you sure want to delete this event?'};
+    this.dialog.open(HomepageDialogComponent, {
+      minWidth: '350px',
+      width: '650px',
+      disableClose: true,
+      data: details,
+    }).afterClosed().subscribe({
+      next: res => {
+        if(data?._id && res) {
+          this.eventStore.deleteEvent(data._id, this.artistDetails()?._id || '').then(res => {
+            if(res?.data && !res?.error) {
+              this.snack.success("Event deleted successfully");
+              this.getArtistEventsList(this.artistDetails()?._id);
+            }else {
+              this.snack.error("Error while deleting event");
+            }
+          })
         }
-      })
-    }
+      }
+    })
   }
 }

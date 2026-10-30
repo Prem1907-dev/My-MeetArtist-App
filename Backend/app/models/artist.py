@@ -11,7 +11,7 @@ class Artist(Document):
     contact_no: int
     gender: int
     password: str
-    profile: Optional[str] = "",
+    profile: Optional[str] = ""
     createdOn: Optional[datetime] = Field(
         default_factory=lambda: datetime.now(timezone.utc)
     )

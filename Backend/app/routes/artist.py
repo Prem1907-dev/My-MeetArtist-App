@@ -3,6 +3,8 @@ import uuid
 
 from beanie import PydanticObjectId
 from fastapi import APIRouter, HTTPException, UploadFile
+from app.models.event import Event
+from app.models.event_pass_requests import EventPassRequest
 from app.models.user import User
 from app.models.user_artist_connection import ArtistConnection
 from app.schemas.user_artist_connection import FollowArtistsRequest
@@ -10,6 +12,7 @@ from app.schemas.artist import ArtistCreate, ArtistUpdate
 from app.models.artist import Artist
 from app.schemas.entity import ENTITY_ARTIST, ENTITY_EVENT, delete_image_file
 from pwdlib import PasswordHash
+from app.file_cleanup import delete_uploaded_file
 
 artist = APIRouter(prefix="/api", tags=["Artist"])
 
@@ -70,20 +73,61 @@ async def createNewArtist(artist: ArtistCreate):
     artist_data["_id"] = str(new_artist.id)
     return artist_data
 
+
 @artist.delete("/artist/{artist_id}")
-async def deleteArtist(artist_id: PydanticObjectId):
-    artist = await Artist.get(artist_id)
+async def delete_artist(artist_id: str):
+
+    if not PydanticObjectId.is_valid(artist_id):
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid artist ID"
+        )
+
+    artist = await Artist.get(PydanticObjectId(artist_id))
 
     if not artist:
         raise HTTPException(
             status_code=404,
             detail="Artist not found"
         )
-    if artist.profile:
-        delete_image_file(artist.profile)
-        
+
+    # Get all artist events before deleting them
+    events = await Event.find(
+        Event.artist_id == artist.id
+    ).to_list()
+
+    # Collect image paths before deleting documents
+    files_to_delete = [artist.profile]
+
+    files_to_delete.extend(
+        event.image for event in events
+    )
+
+    # Delete associated pass requests
+    await EventPassRequest.find(
+        EventPassRequest.artist_id == artist.id
+    ).delete()
+
+    # Delete associated user-artist connections
+    await ArtistConnection.find(
+        ArtistConnection.artist_id == artist.id
+    ).delete()
+
+    # Delete associated events
+    await Event.find(
+        Event.artist_id == artist.id
+    ).delete()
+
+    # Delete artist
     await artist.delete()
-    return { "message": "Artist deleted successfully"}
+
+    # Delete associated files from disk
+    for file_path in files_to_delete:
+        delete_uploaded_file(file_path)
+
+    return {
+        "message": "Your account and associated data deleted successfully"
+    }
 
 @artist.put("/artist/{artist_id}")
 async def updateArtistDetails(artist_id: PydanticObjectId, req_body: ArtistUpdate):
@@ -229,27 +273,6 @@ async def follow_artists(
             for artist_id in selected_ids
         ]
     }
-    # connections = []
-
-    # for artist_id in data.artist_ids:
-
-    #     connection = ArtistConnection(
-    #         user_id=data.user_id,
-    #         artist_id=artist_id
-    #     )
-
-    #     connections.append(connection)
-
-    # if connections:
-    #     await ArtistConnection.insert_many(connections)
-
-    # user = await User.get(data.user_id)
-    # if user:
-    #     user.onboarding_completed = True
-    #     await user.save()
-    # return {
-    #     "message": "Artists connected successfully"
-    # }
 
 @artist.get("/connections/my-artists/{current_user_id}")
 async def get_my_connected_artists(

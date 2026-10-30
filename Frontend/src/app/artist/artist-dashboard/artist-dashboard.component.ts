@@ -51,7 +51,7 @@ export class ArtistDashboardComponent {
     }, {allowSignalWrites: true})
   }
   getCurrentArtistDetails(currentArtistId: string) {
-    if(currentArtistId) {
+    if(currentArtistId && currentArtistId != '') {
       this.artistStore.getArtistById(currentArtistId).then(res => {
         if(res?.data && !res?.error) {
           this.setArtistData(res.data);
